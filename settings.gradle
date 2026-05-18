@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ColorOS_Aod_Enhance"
+rootProject.name = "OplusAODBrightPlus"
 
 include(":app")

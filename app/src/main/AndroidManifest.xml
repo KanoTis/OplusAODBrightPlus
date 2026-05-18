@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -18,17 +18,9 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.BrightnessActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.FeaturesActivity"
-            android:exported="false" />
-
         <provider
             android:name=".data.AodConfigProvider"
-            android:authorities="com.op.aod.enhance.config"
+            android:authorities="io.github.kanotis.aodbrightplus.config"
             android:exported="true"
             android:grantUriPermissions="true" />
 

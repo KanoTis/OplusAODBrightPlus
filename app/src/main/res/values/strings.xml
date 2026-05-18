@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">ColorOS AOD增强</string>
-    <string name="xposed_description">Hook for enhance ColorOS AOD</string>
+    <string name="app_name">OplusAOD亮度增强</string>
+    <string name="xposed_description">Enhance Oplus AOD brightness controls for ColorOS</string>
 </resources>

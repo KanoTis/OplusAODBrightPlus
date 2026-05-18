@@ -1,23 +1,18 @@
-package com.op.aod.enhance.hook
+package io.github.kanotis.aodbrightplus.hook
 
 import android.content.Context
 import android.database.ContentObserver
 import android.net.Uri
 import android.os.Handler
 import android.os.HandlerThread
-import android.os.Looper
 
 internal data class AodConfig(
-    val initDark: Int = 80,
-    val initBright: Int = 160,
-    val runningMultiplier: Float = 1.6f,
-    val enablePanoramic: Boolean = true,
-    val enableSettingsSupport: Boolean = true,
-    val blockSingleClick: Boolean = true,
+    val runningMultiplier: Float = 1.2f,
+    val wallpaperBrightness: Float = 0.2f,
 )
 
 internal object AodConfigReader {
-    private val uri: Uri = Uri.parse("content://com.op.aod.enhance.config/aod_config")
+    private val uri: Uri = Uri.parse("content://io.github.kanotis.aodbrightplus.config/multiplier_config")
 
     @Volatile
     private var cached: AodConfig = AodConfig()
@@ -98,12 +93,8 @@ internal object AodConfigReader {
             context.contentResolver.query(uri, null, null, null, null)?.use { c ->
                 if (c.moveToFirst()) {
                     AodConfig(
-                        initDark = c.getString(0)?.toIntOrNull() ?: 80,
-                        initBright = c.getString(1)?.toIntOrNull() ?: 160,
-                        runningMultiplier = c.getString(2)?.toFloatOrNull() ?: 1.6f,
-                        enablePanoramic = c.getString(3)?.toBooleanStrictOrNull() ?: true,
-                        enableSettingsSupport = c.getString(4)?.toBooleanStrictOrNull() ?: true,
-                        blockSingleClick = c.getString(5)?.toBooleanStrictOrNull() ?: true,
+                        runningMultiplier = c.getString(0)?.toFloatOrNull() ?: 1.2f,
+                        wallpaperBrightness = c.getString(1)?.toFloatOrNull() ?: 0.2f,
                     )
                 } else AodConfig()
             } ?: AodConfig()

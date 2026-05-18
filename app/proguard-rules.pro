@@ -22,3 +22,8 @@
 
 # R8 missing rules (AGP-generated)
 -dontwarn java.lang.reflect.AnnotatedType
+
+-keep class io.github.kanotis.aodbrightplus.HookEntry { *; }
+-keep class io.github.kanotis.aodbrightplus.HookEntryXposed { *; }
+-keep class io.github.kanotis.aodbrightplus.hook.** { *; }
+-keep class io.github.kanotis.aodbrightplus.data.AodConfigProvider { *; }

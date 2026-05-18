@@ -1,4 +1,4 @@
-package com.op.aod.enhance.hook
+package io.github.kanotis.aodbrightplus.hook
 
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
@@ -7,25 +7,7 @@ import kotlin.math.roundToInt
 
 internal object BrightnessHook {
 
-    fun YukiBaseHooker.hookInitBrightnessFix() {
-        OPLUS_DOZE_SERVICE_EX_IMPL
-            .toClass(appClassLoader)
-            .resolve()
-            .firstMethod {
-                name = "setBrightnessBeforeDozing"
-                emptyParameters()
-            }.hook {
-                after {
-                    val originalResult = result<Int>() ?: return@after
-                    val cfg = AodConfigReader.read()
-                    val target = if (originalResult < INIT_DARK_THRESHOLD) cfg.initDark else cfg.initBright
-                    result = target
-                    HookLog.xposed { "AOD_INIT_FIX: 原始=$originalResult -> 修正为=$target" }
-                }
-            }
-    }
-
-    fun YukiBaseHooker.hookRunningBrightnessBoost() {
+    fun YukiBaseHooker.hookAutoBrightnessMultiplier() {
         BASE_DISPLAY_UTIL
             .toClass(appClassLoader)
             .resolve()
@@ -47,15 +29,11 @@ internal object BrightnessHook {
 
                     args(0).set(boostedNit)
                     args(1).set(clampedBrightness)
-                    HookLog.xposed { "AOD_RUNNING_BOOST: $originalBrightness -> $clampedBrightness" }
                 }
             }
     }
 
-    private const val OPLUS_DOZE_SERVICE_EX_IMPL = "com.oplus.systemui.aod.OplusDozeServiceExImpl"
     private const val BASE_DISPLAY_UTIL = "com.oplus.systemui.aod.display.BaseDisplayUtil"
-
-    private const val INIT_DARK_THRESHOLD = 40
     private const val MIN_BRIGHTNESS = 0
     private const val MAX_BRIGHTNESS = 255
 

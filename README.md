@@ -1,66 +1,55 @@
-# ColorOS AOD Enhance
+# OplusAODBrightPlus
 
-![License](https://img.shields.io/github/license/Qjj7679/ColorOS_Aod_Enhance?style=flat-square)
+![License](https://img.shields.io/github/license/KanoTis/OplusAODBrightPlus?style=flat-square)
 
-面向 ColorOS 的 AOD 功能增强模块（Xposed）。提供可视化配置界面，自动保存配置，并在 系统界面/息屏 进程中生效。
+OplusAOD亮度增强是面向 ColorOS / OPlus 系统的 AOD 亮度增强模块，基于 Xposed / LSPosed 环境工作。
 
-## 功能概览
-- 亮度：
-  - 熄屏前暗光环境 AOD 亮度
-  - 熄屏前亮光环境 AOD 亮度
-  - 熄屏时 AOD 自动亮度倍率（1.0～2.0）
-- 功能开关：
-  - 系统界面-全天全景 AOD 支持（必开）
-  - 息屏-全天全景 AOD 开关（可选）
-  - AOD 单击唤醒屏蔽（可选）
+本项目基于原作者 [Qjj7679/ColorOS_Aod_Enhance](https://github.com/Qjj7679/ColorOS_Aod_Enhance) 调整发布，感谢原项目提供的基础实现。
 
-亮度部分已默认配置好，如果在使用过程中感觉 太亮/太暗 可在APP中自行调节相关参数
+## 功能
 
-## 项目结构
-```
-app/src/main/kotlin/com/op/aod/enhance
-├─ data/           # Provider + 配置存取
-│  ├─ AodUiConfig.kt
-│  ├─ AodConfigStore.kt
-│  └─ AodConfigProvider.kt
-├─ ui/             # UI 页面
-│  ├─ MainActivity.kt
-│  ├─ BrightnessActivity.kt
-│  └─ FeaturesActivity.kt
-├─ hook/           # Hook 逻辑
-│  ├─ AodConfig.kt
-│  ├─ MainHook.kt
-│  ├─ BrightnessHook.kt
-│  ├─ AodSettingsHook.kt
-│  ├─ PanoramicHook.kt
-│  └─ SingleClickBlockHook.kt
-└─ HookEntry.kt    # YukiHookAPI 入口
-```
+- 调整 AOD 运行时自动亮度倍率，默认 `1.2x`
+- 调整 AOD 壁纸亮度观感，默认 `0.2`
+- 两个滑块均为越往右观感越亮
+- App 内提供本仓库和原作者仓库跳转链接
+- 配置修改后自动保存
+
+## 模块信息
+
+- 应用名：`OplusAOD亮度增强`
+- 仓库名：`OplusAODBrightPlus`
+- 包名：`io.github.kanotis.aodbrightplus`
+- 作用域：`com.android.systemui`
+- 配置 Provider：`io.github.kanotis.aodbrightplus.config`
 
 ## 构建
+
 ```bash
-./gradlew assembleDebug
-```
-APK 输出：
-```
-app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease
 ```
 
-## 运行与生效说明
-- UI 页面修改后 **自动保存**（300ms 防抖）。
-- Hook 侧配置 **首次读取后缓存**，因此通常需要 **重启 系统界面/息屏 或重启设备** 才能生效。
+APK 输出示例：
 
-## 配置通道
-- 通过 `ContentProvider` 暴露配置：
-  - authority：`com.op.aod.enhance.config`
-  - path：`aod_config`
+```text
+app/build/outputs/apk/release/OplusAOD亮度增强-release.apk
+```
 
-## 备注
-- 目前 `AodConfigProvider` 在 Manifest 中为 `exported=true`，如需限制外部访问可调整权限或关闭导出。
+未配置 `keystore.properties` 时会生成未签名 release 包；正式发布前请使用自己的签名文件构建。
 
-## 开发环境
-- Gradle Wrapper: `gradle/wrapper/gradle-wrapper.properties`
-- 依赖版本统一管理：`gradle/libs.versions.toml`
+## 使用
+
+1. 安装 APK。
+2. 在 LSPosed 等 Xposed 管理器中启用模块。
+3. 作用域选择 `系统界面 / com.android.systemui`。
+4. 重启 SystemUI 或重启设备。
+5. 打开 App 调整亮度倍率和壁纸亮度。
+
+## 注意
+
+- 该模块依赖 ColorOS / OPlus SystemUI 的内部实现，不同系统版本可能失效。
+- 提高 AOD 亮度可能增加耗电，并可能提高屏幕老化风险。
+- 修改配置后会自动保存，但 Hook 侧最终效果通常需要重启 SystemUI 或设备后确认。
 
 ## License
+
 MIT

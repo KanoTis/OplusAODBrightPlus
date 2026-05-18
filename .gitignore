@@ -27,3 +27,4 @@ output-metadata.json
 # Logs / temp
 *.log
 captures/
+.analysis/
